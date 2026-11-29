@@ -52,6 +52,7 @@ public class SecurityConfig {
                         // Public event viewing APIs
                         .requestMatchers(HttpMethod.GET, "/api/v1/events/**")
                         .permitAll()
+
                         // Public venue viewing APIs
                         .requestMatchers(
                                 HttpMethod.GET,
@@ -61,6 +62,18 @@ public class SecurityConfig {
                         // Static admin frontend
                         .requestMatchers(HttpMethod.GET, "/admin/**")
                         .permitAll()
+
+                        // Static customer frontend
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/favicon.svg",
+                                "/css/**",
+                                "/js/**",
+                                "/assets/**"
+                        ).permitAll()
+
                         // Admin-only APIs
                         .requestMatchers("/api/v1/admin/**")
                         .hasRole("ADMIN")
