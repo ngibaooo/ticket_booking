@@ -1,3 +1,5 @@
+import { API_BASE } from "../../js/api-config.js";
+
 // Bật true cho phần nào backend đã có endpoint; phần còn lại dùng dữ liệu mẫu.
 export const REAL = {
   auth: true,      // POST /auth/login
@@ -10,7 +12,6 @@ export const USE_MOCK = !REAL.auth; // login.js dùng để hiện tài khoản 
 
 const STORAGE_KEY = "ve-nha-admin-demo-v1";
 const SESSION_KEY = "ve-nha-admin-session-v1";
-const API_BASE = "/api/v1";
 
 const initialData = {
   venues: [
@@ -195,7 +196,7 @@ async function apiRequest(path, options = {}) {
   try {
     response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   } catch {
-    throw new Error("Không kết nối được máy chủ. Kiểm tra backend đã chạy ở cổng 8080.");
+    throw new Error("Không kết nối được backend. Kiểm tra kết nối mạng hoặc máy chủ.");
   }
   if (response.status === 204) return null;
   if (response.status === 401 && token) {

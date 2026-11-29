@@ -1,0 +1,1 @@
+export const API_BASE = "http://ticket-booking-alb-1929190725.ap-southeast-1.elb.amazonaws.com/api/v1";

@@ -87,7 +87,11 @@ export function mountLogin() {
     } catch (reason) {
       email.setAttribute("aria-invalid", "true");
       password.setAttribute("aria-invalid", "true");
-      error.textContent = reason.message === "Tài khoản này không có quyền quản trị." ? reason.message : "Email hoặc mật khẩu không đúng, hoặc tài khoản chưa được kích hoạt.";
+      const connectionFailure = reason.message?.startsWith("Không kết nối được backend.");
+      error.textContent = reason.message === "Tài khoản này không có quyền quản trị."
+        || connectionFailure
+        ? reason.message
+        : "Email hoặc mật khẩu không đúng, hoặc tài khoản chưa được kích hoạt.";
       notify(reason.message || "Không thể đăng nhập.", "error");
       password.select();
     } finally {

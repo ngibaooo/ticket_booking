@@ -1,6 +1,6 @@
+import { API_BASE } from "./api-config.js";
 import { createInitialDemoState } from "./mock-data.js";
 
-const API_BASE = "/api/v1";
 const MODE_KEY = "vn-customer-mode-v1"; // "live" | "demo"
 const SESSION_KEY = "vn-customer-session-v1";
 const HOLD_KEY = "vn-customer-hold-v1";
