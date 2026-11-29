@@ -126,11 +126,6 @@ function openEventModal(event, venues, refresh) {
       return;
     }
 
-    if ((!event || EDITABLE.includes(event.status)) && new Date(saleStartsAt) <= new Date()) {
-      error.textContent = "Thời gian mở bán phải ở trong tương lai.";
-      return;
-    }
-
     if (new Date(saleEndsAt) <= new Date(saleStartsAt)) {
       error.textContent = "Thời gian kết thúc bán vé phải sau thời gian mở bán.";
       return;

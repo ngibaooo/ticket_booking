@@ -2,8 +2,8 @@ import { listBookings, listEvents } from "../api.js";
 import { escapeHtml, formatDate, formatMoney, renderEmptyState, renderPageHeading } from "../ui.js";
 
 const bookingStatusLabels = {
-  PENDING: "Chờ xử lý",
   CONFIRMED: "Đã xác nhận",
+  COMPLETED: "Đã hoàn thành",
   CANCELLED: "Đã hủy"
 };
 
@@ -32,7 +32,7 @@ async function mountBookings(container) {
       </div>
       <div class="adm-field"><label for="adm-booking-status">Trạng thái</label>
         <select id="adm-booking-status">
-          ${[["ALL", "Tất cả"], ["PENDING", "Chờ xử lý"], ["CONFIRMED", "Đã xác nhận"], ["CANCELLED", "Đã hủy"]]
+          ${[["ALL", "Tất cả"], ["CONFIRMED", "Đã xác nhận"], ["COMPLETED", "Đã hoàn thành"], ["CANCELLED", "Đã hủy"]]
             .map(([value, label]) => `<option value="${value}"${statusSelect === value ? " selected" : ""}>${label}</option>`).join("")}
         </select>
       </div>
@@ -43,7 +43,7 @@ async function mountBookings(container) {
       <tbody>${bookings.map(booking => {
         const event = events.find(item => item.id === booking.eventId);
         return `<tr>
-          <td><strong class="adm-mono">${escapeHtml(booking.id)}</strong><small class="adm-table-subtext">${formatDate(booking.createdAt)}</small></td>
+          <td><strong class="adm-mono">${escapeHtml(booking.bookingCode || booking.id)}</strong><small class="adm-table-subtext">${formatDate(booking.createdAt)}</small></td>
           <td><strong>${escapeHtml(booking.customerName)}</strong></td>
           <td>${escapeHtml(event?.name || booking.eventId)}</td>
           <td><span class="adm-seat-labels">${booking.seatLabels.map(label => `<span class="adm-mono">${escapeHtml(label)}</span>`).join("")}</span></td>

@@ -3,8 +3,8 @@ import { escapeHtml, formatDate, formatMoney, renderEmptyState, renderPageHeadin
 
 function statusLabel(status) {
   return {
-    PENDING: "Chờ xử lý",
     CONFIRMED: "Đã xác nhận",
+    COMPLETED: "Đã hoàn thành",
     CANCELLED: "Đã hủy"
   }[status] || status;
 }
@@ -28,7 +28,7 @@ export async function renderDashboard() {
       <div class="adm-summary-item"><span>Doanh thu đã xác nhận</span><strong>${formatMoney(data.revenue)}</strong></div>
       <div class="adm-summary-item"><span>Vé đã bán</span><strong>${data.ticketsSold}</strong></div>
       <div class="adm-summary-item"><span>Sự kiện đang bán</span><strong>${data.eventsOnSale}</strong></div>
-      <div class="adm-summary-item adm-summary-warning"><span>Đơn chờ xử lý</span><strong>${data.pendingBookings}</strong></div>
+      <div class="adm-summary-item adm-summary-warning"><span>Đơn đã hủy</span><strong>${data.cancelledBookings}</strong></div>
     </section>
 
     <div class="adm-dashboard-grid">
@@ -51,7 +51,7 @@ export async function renderDashboard() {
         <div class="adm-panel-heading"><h2 id="adm-recent-title">Đơn gần đây</h2><a class="adm-button adm-button-quiet" href="#/bookings">Xem tất cả</a></div>
         ${data.recentBookings.length ? `<div class="adm-recent-list">
           ${data.recentBookings.map(booking => `<article class="adm-recent-item">
-            <div><strong class="adm-mono">${escapeHtml(booking.id)}</strong><span>${escapeHtml(booking.customerName)}</span></div>
+            <div><strong class="adm-mono">${escapeHtml(booking.bookingCode || booking.id)}</strong><span>${escapeHtml(booking.customerName)}</span></div>
             <div><strong>${formatMoney(booking.total)}</strong><span>${formatDate(booking.createdAt)}</span></div>
             <span class="adm-status adm-status-${booking.status.toLowerCase()}">${statusLabel(booking.status)}</span>
           </article>`).join("")}

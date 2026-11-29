@@ -537,13 +537,14 @@ export async function listBookings({ query = "", status = "ALL" } = {}) {
 // Dashboard tự tính từ sự kiện và đặt vé (chưa có endpoint thống kê).
 export async function getDashboardData() {
   const [events, bookings] = await Promise.all([listEvents(), listBookings()]);
-  const confirmed = bookings.filter(booking => booking.status === "CONFIRMED");
+  // Đơn đã thanh toán: CONFIRMED hoặc COMPLETED (enum backend không có PENDING).
+  const confirmed = bookings.filter(booking => booking.status === "CONFIRMED" || booking.status === "COMPLETED");
   const total = list => list.reduce((sum, booking) => sum + Number(booking.totalAmount || 0), 0);
   return {
     revenue: total(confirmed),
     ticketsSold: confirmed.reduce((sum, booking) => sum + (booking.tickets?.length ?? booking.seatLabels?.length ?? booking.seatNumbers?.length ?? 0), 0),
     eventsOnSale: events.filter(event => event.status === "OPEN").length,
-    pendingBookings: bookings.filter(booking => booking.status === "PENDING").length,
+    cancelledBookings: bookings.filter(booking => booking.status === "CANCELLED").length,
     events,
     revenueByEvent: events.map(event => ({ eventId: event.id, revenue: total(confirmed.filter(booking => booking.eventId === event.id)) })),
     recentBookings: bookings.slice().sort((x, y) => String(y.createdAt).localeCompare(String(x.createdAt))).slice(0, 5)
